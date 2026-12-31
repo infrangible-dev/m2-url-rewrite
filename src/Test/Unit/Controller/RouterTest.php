@@ -76,19 +76,38 @@ class RouterTest extends TestCase
     }
 
     /**
+     * The routers are asked again after an internal rewrite, which must not be used a second time.
+     *
+     * @return void
+     * @throws NoSuchEntityException
+     */
+    public function testForwarded(): void
+    {
+        $this->assertNull(
+            $this->match([new Rewrite(1, 'index.php?id=5', 'shoes.html', 0)], null, 0, 'index.php?id=5')
+        );
+    }
+
+    /**
      * Returns the action for the request "/index.php?id=5".
      *
      * @param Rewrite[] $rewrites
      * @param string|null $location expected target of the redirect
      * @param int $code expected code of the redirect
+     * @param string|null $alias request path of a rewrite that was used before
      *
      * @return ActionInterface|null
      * @throws NoSuchEntityException
      */
-    private function match(array $rewrites, ?string $location, int $code): ?ActionInterface
-    {
+    private function match(
+        array $rewrites,
+        ?string $location,
+        int $code,
+        ?string $alias = null
+    ): ?ActionInterface {
         $request = $this->createStub(Http::class);
         $request->method('isGet')->willReturn(true);
+        $request->method('getAlias')->willReturn($alias);
         $request->method('getPathInfo')->willReturn('/');
         $request->method('getRequestUri')->willReturn('/index.php?id=5');
 

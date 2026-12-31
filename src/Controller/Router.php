@@ -68,6 +68,11 @@ class Router implements RouterInterface
             return null;
         }
 
+        // after an internal rewrite, the routers are asked again for the same address
+        if ($request->getAlias(UrlInterface::REWRITE_REQUEST_PATH_ALIAS) !== null) {
+            return null;
+        }
+
         $rewrite = $this->getRewrite(
             $this->requestPaths->getPathsWithQuery(
                 $this->variables->stringValueOrDefault($request->getPathInfo()),
