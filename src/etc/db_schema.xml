@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="infrangible_url_rewrite_usage" resource="default" engine="innodb" comment="Usage of Redirects">
+        <column xsi:type="int" name="rewrite_id" unsigned="true" nullable="false" comment="URL Rewrite ID"/>
+        <column xsi:type="timestamp" name="first_seen_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="First Seen At"/>
+        <column xsi:type="timestamp" name="used_at" on_update="false" nullable="true" comment="Used At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="rewrite_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="INFRANGIBLE_URL_REWRITE_USAGE_REWRITE_ID_URL_REWRITE_REWRITE_ID" table="infrangible_url_rewrite_usage" column="rewrite_id" referenceTable="url_rewrite" referenceColumn="url_rewrite_id" onDelete="CASCADE"/>
+    </table>
+</schema>

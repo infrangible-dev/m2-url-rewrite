@@ -1,0 +1,13 @@
+{
+    "infrangible_url_rewrite_usage": {
+        "column": {
+            "rewrite_id": true,
+            "first_seen_at": true,
+            "used_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "INFRANGIBLE_URL_REWRITE_USAGE_REWRITE_ID_URL_REWRITE_REWRITE_ID": true
+        }
+    }
+}
