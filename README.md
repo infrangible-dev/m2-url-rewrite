@@ -18,6 +18,9 @@ rewrite can contain it:
 | `search?q=summer`           | `https://example.com/` |
 
 - The parameters have to be the same, in the same order. They are not added to the new address.
+- The recommended nginx configuration of Magento refuses other PHP files than its own, for example `shop.php`. To
+  redirect them, the web server has to pass these addresses to Magento: `location = /shop.php { rewrite ^
+  /index.php last; }`. `index.php` works without a change.
 - Create the rewrites as usual under Marketing > SEO & Search > URL Rewrites.
 
 ### Last use
