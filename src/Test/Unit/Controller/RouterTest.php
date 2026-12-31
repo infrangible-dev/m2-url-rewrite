@@ -105,9 +105,11 @@ class RouterTest extends TestCase
         $storeHelper->method('getStore')->willReturn($store);
 
         $actionFactory = $this->createStub(ActionFactory::class);
-        $actionFactory->method('create')->willReturnCallback(
-            fn (string $class): ActionInterface => $class === Redirect::class ?
-                $this->createStub(Redirect::class) : $this->createStub(Forward::class)
+        $actionFactory->method('create')->willReturnMap(
+            [
+                [Redirect::class, $this->createStub(Redirect::class)],
+                [Forward::class, $this->createStub(Forward::class)]
+            ]
         );
 
         $response = $this->createMock(Response::class);
